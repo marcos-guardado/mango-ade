@@ -2,6 +2,16 @@
 
 All notable changes to Mango ADE are documented in this file.
 
+## v1.8.2 (2026-12-04)
+
+### Fixes
+
+- **bots**: the CLI inside a bot shell finds the daemon socket at `/run/user/<uid>/mango/mango.sock` when the scrubbed bot environment has no `XDG_RUNTIME_DIR` or `MANGO_SOCK`, so `mango doctor` and `mango secret` reach the daemon (#171)
+
+### Features
+
+- **bots**: bots get full owner-level access to the vault through `mango secret` (list, reveal, run, fill, add, update, delete); every other service still refuses bot callers (#171)
+
 ## v1.8.1 (2026-12-04)
 
 Desktop, iOS and daemon must be updated together: the bots wire format changed in this release (protocol version 11).
